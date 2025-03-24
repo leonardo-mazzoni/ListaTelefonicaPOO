@@ -67,5 +67,22 @@ namespace ListaTelefonica
         {
 
         }
+
+        private void btRemover_Click(object sender, EventArgs e)
+        {   
+            if ( dgvLista.SelectedCells.Count == 0 )
+            {
+                MessageBox.Show("Selecione alguma linha que deseja remover");
+                return;
+            }     
+            DataGridViewCell cell =  dgvLista.SelectedCells[0];
+            int linha = cell.RowIndex;
+
+            // problema aqui
+            // Remove a linha da DataGridView
+            //dgvLista.Rows.RemoveAt(linha);
+            // myList.RemoveAt(linha);  // Atualize sua fonte de dados se necessário
+
+        }
     }
 }

@@ -36,26 +36,27 @@
             this.dgvLista = new System.Windows.Forms.DataGridView();
             this.Nome = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Telefone = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btRemover = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLista)).BeginInit();
             this.SuspendLayout();
             // 
             // txtName
             // 
-            this.txtName.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.txtName.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtName.BackColor = System.Drawing.SystemColors.GrayText;
+            this.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtName.ForeColor = System.Drawing.SystemColors.Highlight;
             this.txtName.Location = new System.Drawing.Point(557, 215);
             this.txtName.Name = "txtName";
-            this.txtName.Size = new System.Drawing.Size(157, 19);
+            this.txtName.Size = new System.Drawing.Size(157, 26);
             this.txtName.TabIndex = 0;
             // 
             // txtTel
             // 
-            this.txtTel.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.txtTel.BackColor = System.Drawing.SystemColors.GrayText;
             this.txtTel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTel.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.txtTel.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.txtTel.Location = new System.Drawing.Point(557, 258);
             this.txtTel.Mask = "(99) 00000-0000";
             this.txtTel.Name = "txtTel";
@@ -66,11 +67,11 @@
             // 
             this.lblNome.AutoSize = true;
             this.lblNome.BackColor = System.Drawing.Color.Transparent;
-            this.lblNome.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNome.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNome.ForeColor = System.Drawing.Color.White;
-            this.lblNome.Location = new System.Drawing.Point(480, 214);
+            this.lblNome.Location = new System.Drawing.Point(479, 217);
             this.lblNome.Name = "lblNome";
-            this.lblNome.Size = new System.Drawing.Size(60, 20);
+            this.lblNome.Size = new System.Drawing.Size(72, 24);
             this.lblNome.TabIndex = 2;
             this.lblNome.Text = "Nome:";
             // 
@@ -78,22 +79,22 @@
             // 
             this.lblTelefone.AutoSize = true;
             this.lblTelefone.BackColor = System.Drawing.Color.Transparent;
-            this.lblTelefone.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTelefone.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTelefone.ForeColor = System.Drawing.Color.White;
-            this.lblTelefone.Location = new System.Drawing.Point(456, 257);
+            this.lblTelefone.Location = new System.Drawing.Point(452, 257);
             this.lblTelefone.Name = "lblTelefone";
-            this.lblTelefone.Size = new System.Drawing.Size(84, 20);
+            this.lblTelefone.Size = new System.Drawing.Size(99, 24);
             this.lblTelefone.TabIndex = 3;
             this.lblTelefone.Text = "Telefone:";
             // 
             // bttAdd
             // 
-            this.bttAdd.BackColor = System.Drawing.Color.LightGray;
-            this.bttAdd.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.bttAdd.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.bttAdd.Location = new System.Drawing.Point(558, 303);
+            this.bttAdd.BackColor = System.Drawing.Color.DarkGray;
+            this.bttAdd.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.bttAdd.ForeColor = System.Drawing.SystemColors.Control;
+            this.bttAdd.Location = new System.Drawing.Point(557, 303);
             this.bttAdd.Name = "bttAdd";
-            this.bttAdd.Size = new System.Drawing.Size(99, 30);
+            this.bttAdd.Size = new System.Drawing.Size(115, 38);
             this.bttAdd.TabIndex = 4;
             this.bttAdd.Text = "Adicionar";
             this.bttAdd.UseVisualStyleBackColor = false;
@@ -126,12 +127,26 @@
             this.Telefone.Name = "Telefone";
             this.Telefone.ReadOnly = true;
             // 
+            // btRemover
+            // 
+            this.btRemover.BackColor = System.Drawing.SystemColors.ControlDark;
+            this.btRemover.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btRemover.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btRemover.Location = new System.Drawing.Point(545, 433);
+            this.btRemover.Name = "btRemover";
+            this.btRemover.Size = new System.Drawing.Size(115, 36);
+            this.btRemover.TabIndex = 6;
+            this.btRemover.Text = "Remover";
+            this.btRemover.UseVisualStyleBackColor = false;
+            this.btRemover.Click += new System.EventHandler(this.btRemover_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::ListaTelefonica.Properties.Resources.Lista_Telefônica;
             this.ClientSize = new System.Drawing.Size(822, 514);
+            this.Controls.Add(this.btRemover);
             this.Controls.Add(this.dgvLista);
             this.Controls.Add(this.bttAdd);
             this.Controls.Add(this.lblTelefone);
@@ -156,6 +171,7 @@
         private System.Windows.Forms.DataGridView dgvLista;
         private System.Windows.Forms.DataGridViewTextBoxColumn Nome;
         private System.Windows.Forms.DataGridViewTextBoxColumn Telefone;
+        private System.Windows.Forms.Button btRemover;
     }
 }
 
