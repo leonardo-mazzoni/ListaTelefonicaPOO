@@ -58,7 +58,8 @@ namespace ListaTelefonica
             lista[i, 0] = txtName.Text; 
             lista[i, 1] = txtTel.Text;
             itens++;
-
+            txtTel.Text = string.Empty;
+            txtName.Text = string.Empty;
             Atualizar();
 
         }
@@ -78,6 +79,22 @@ namespace ListaTelefonica
             DataGridViewCell cell =  dgvLista.SelectedCells[0];
             int linha = cell.RowIndex;
 
+            DialogResult r = MessageBox.Show(
+            "Deseja mesmo excluir essas informações?",
+            "Confirme:",
+            MessageBoxButtons.YesNo);
+
+            if (r == DialogResult.Yes)
+            {
+                for (int i = linha; i < itens - 1; i++)
+                {
+                    lista[i, 0] = lista[i + 1, 0];
+                    lista[i, 1] = lista[i + 1, 1];
+                }
+                itens--;
+                Atualizar();
+            }
+              
             // problema aqui
             // Remove a linha da DataGridView
             //dgvLista.Rows.RemoveAt(linha);

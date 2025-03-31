@@ -145,7 +145,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::ListaTelefonica.Properties.Resources.Lista_Telefônica;
-            this.ClientSize = new System.Drawing.Size(822, 514);
+            this.ClientSize = new System.Drawing.Size(822, 503);
             this.Controls.Add(this.btRemover);
             this.Controls.Add(this.dgvLista);
             this.Controls.Add(this.bttAdd);
