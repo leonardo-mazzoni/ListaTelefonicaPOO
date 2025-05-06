@@ -12,72 +12,97 @@ namespace ListaTelefonica
 {
     public partial class Form1 : Form
     {
-        string[,] lista;
-        int itens; 
+        string[][] lista;
+        readonly int MAX = 100;
+        string idEdit = string.Empty;
+
         public Form1()
         {
             InitializeComponent();
-            lista = new string[100, 2];
-            itens = 0;
+            lista = new string[MAX][];
+        }
+
+        int Length(string[][] vet) //verifica quantos valores de fato tem ali dentro 
+        {
+            int qtd = 0;
+            for (int i = 0; i < lista.Length; i++)
+            {
+                if (vet[i] != null)
+                    qtd++;
+            }
+            return qtd;
         }
 
         void Atualizar()
         {
-            int height = itens;
-            int width = lista.GetLength(1);
+           
             dgvLista.Rows.Clear();
-            for (int i = 0; i < height; i++)
+            for (int i = 0; i < Length(lista); i++)
             {
                 DataGridViewRow linha = new DataGridViewRow();
                 linha.CreateCells(dgvLista);
-
-                for (int j = 0; j < width; j++)
+                for (int j = 0; j < lista[i].Length; j++)
                 {
-                    linha.Cells[j].Value = lista[i, j];
+                    linha.Cells[j].Value = lista[i][j];
                 }
                 dgvLista.Rows.Add(linha);
             }
         }
 
-
         private void bttAdd_Click(object sender, EventArgs e)
         {
-            if (txtName.Text.Length == 0 || txtTel.Text.Length == 0)
+            if (String.IsNullOrWhiteSpace(txtName.Text) || !txtTel.MaskFull)
             {
-                MessageBox.Show("Digite o nome e o telefone!");
+                MessageBox.Show("Insira o nome e telefone");
                 return;
             }
 
-            if ( itens >= 100)
+            if (Length(lista) == MAX)
             {
-                MessageBox.Show("Lista Cheia");
+                MessageBox.Show("Lista cheia!");
                 return;
-            
             }
-            int i = itens;
-            lista[i, 0] = txtName.Text; 
-            lista[i, 1] = txtTel.Text;
-            itens++;
-            txtTel.Text = string.Empty;
-            txtName.Text = string.Empty;
+
+            if (!string.IsNullOrEmpty(idEdit))
+            {
+                for (int i = 0; i < Length(lista); i++)
+                {
+                    if (lista[i][0] == idEdit)
+                    {
+                        lista[i][1] = txtName.Text;
+                        lista[i][2] = txtTel.Text;
+
+                        break;
+                    }
+                }
+            }
+
+            else
+            {
+                int id = Length(lista) == 0 ? 1 : int.Parse(lista[Length(lista) - 1][0]) + 1;
+                lista[Length(lista)] = new string[] { id.ToString(), txtName.Text, txtTel.Text };
+
+            }
             Atualizar();
+            txtName.Clear();
+            txtTel.Clear();
+            idEdit = string.Empty;
 
-        }
-
-        private void dgvLista_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
+        }   
 
         private void btRemover_Click(object sender, EventArgs e)
-        {   
-            if ( dgvLista.SelectedCells.Count == 0 )
+        {
+            if (dgvLista.SelectedCells.Count == 0)
             {
                 MessageBox.Show("Selecione alguma linha que deseja remover");
                 return;
-            }     
-            DataGridViewCell cell =  dgvLista.SelectedCells[0];
+            }
+            DataGridViewCell cell = dgvLista.SelectedCells[0];
             int linha = cell.RowIndex;
+            string id = dgvLista.Rows[linha].Cells[0].Value.ToString();
+            int indice;
+            for (indice = 0; indice < Length(lista) && lista[indice][0] != id; indice++) ; //percorre a estrutura enquanto o indice for menor e enq nao achar o id correto 
+
 
             DialogResult r = MessageBox.Show(
             "Deseja mesmo excluir essas informações?",
@@ -86,19 +111,24 @@ namespace ListaTelefonica
 
             if (r == DialogResult.Yes)
             {
-                for (int i = linha; i < itens - 1; i++)
+                for (int i = indice; i < Length(lista) - 1; i++)
                 {
-                    lista[i, 0] = lista[i + 1, 0];
-                    lista[i, 1] = lista[i + 1, 1];
+                    lista[i] = lista[i + 1];
                 }
-                itens--;
+                lista[Length(lista) - 1] = null;
                 Atualizar();
+
             }
-              
-            // problema aqui
-            // Remove a linha da DataGridView
-            //dgvLista.Rows.RemoveAt(linha);
-            // myList.RemoveAt(linha);  // Atualize sua fonte de dados se necessário
+        }
+
+        private void dgvLista_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            DataGridViewRow row = dgvLista.Rows[e.RowIndex];
+
+            txtName.Text = row.Cells[1].Value.ToString();
+            txtTel.Text = row.Cells[2].Value.ToString();
+
+            idEdit = row.Cells[0].Value.ToString();
 
         }
     }
