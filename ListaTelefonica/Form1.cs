@@ -131,5 +131,10 @@ namespace ListaTelefonica
             idEdit = row.Cells[0].Value.ToString();
 
         }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
