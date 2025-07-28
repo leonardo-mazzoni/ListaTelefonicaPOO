@@ -7,34 +7,33 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ListaTelefonica.Models;
 
 namespace ListaTelefonica
 {
     public partial class Form1 : Form
     {
-        string[,] lista;
+        List<Contato> lista;
+        readonly int MAX = 100; 
         int itens; 
+        
         public Form1()
         {
             InitializeComponent();
-            lista = new string[100, 2];
+            lista = new List<Contato>();
             itens = 0;
         }
 
         void Atualizar()
         {
-            int height = itens;
-            int width = lista.GetLength(1);
             dgvLista.Rows.Clear();
-            for (int i = 0; i < height; i++)
+            for (int i = 0; i < lista.Count; i++)
             {
                 DataGridViewRow linha = new DataGridViewRow();
                 linha.CreateCells(dgvLista);
-
-                for (int j = 0; j < width; j++)
-                {
-                    linha.Cells[j].Value = lista[i, j];
-                }
+                linha.Cells[0].Value = lista[i].Id;
+                linha.Cells[1].Value = lista[i].Nome;
+                linha.Cells[2].Value = lista[i].Telefone;
                 dgvLista.Rows.Add(linha);
             }
         }
@@ -48,18 +47,18 @@ namespace ListaTelefonica
                 return;
             }
 
-            if ( itens >= 100)
-            {
-                MessageBox.Show("Lista Cheia");
-                return;
-            
-            }
+            int id;
+            if (lista.Count == 0)
+                id = 0;
+            else
+                id = lista.Max(c => c.Id);
+
+            Contato novo = new Contato(); 
+            novo.Id = id + 1;
+            novo.Nome = txtName.Text; 
+            novo.Telefone = txtTel.Text; 
             int i = itens;
-            lista[i, 0] = txtName.Text; 
-            lista[i, 1] = txtTel.Text;
-            itens++;
-            txtTel.Text = string.Empty;
-            txtName.Text = string.Empty;
+            lista.Add(novo);
             Atualizar();
 
         }
@@ -78,7 +77,9 @@ namespace ListaTelefonica
             }     
             DataGridViewCell cell =  dgvLista.SelectedCells[0];
             int linha = cell.RowIndex;
-
+            string id = dgvLista.Rows[linha].Cells[0].Value.ToString();
+            int _id = int.Parse(id); 
+            int indice = lista.FindIndex(c => c.Id == _id); // c = cada um dos contatos | depois tem um for each if o id do contato C for igual ao _id ele pega
             DialogResult r = MessageBox.Show(
             "Deseja mesmo excluir essas informações?",
             "Confirme:",
@@ -86,19 +87,10 @@ namespace ListaTelefonica
 
             if (r == DialogResult.Yes)
             {
-                for (int i = linha; i < itens - 1; i++)
-                {
-                    lista[i, 0] = lista[i + 1, 0];
-                    lista[i, 1] = lista[i + 1, 1];
-                }
-                itens--;
+                lista.RemoveAt(indice);
                 Atualizar();
             }
-              
-            // problema aqui
-            // Remove a linha da DataGridView
-            //dgvLista.Rows.RemoveAt(linha);
-            // myList.RemoveAt(linha);  // Atualize sua fonte de dados se necessário
+             
 
         }
     }
