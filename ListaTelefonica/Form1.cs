@@ -13,73 +13,91 @@ namespace ListaTelefonica
 {
     public partial class Form1 : Form
     {
-        List<Contato> lista;
-        readonly int MAX = 100; 
+        string[,] lista;
         int itens; 
-        
         public Form1()
         {
             InitializeComponent();
-            lista = new List<Contato>();
+            lista = new string[100, 2];
             itens = 0;
+        }
+
+        int Length(string[][] vet) //verifica quantos valores de fato tem ali dentro 
+        {
+            int qtd = 0;
+            for (int i = 0; i < lista.Length; i++)
+            {
+                if (vet[i] != null)
+                    qtd++;
+            }
+            return qtd;
         }
 
         void Atualizar()
         {
+            int height = itens;
+            int width = lista.GetLength(1);
             dgvLista.Rows.Clear();
-            for (int i = 0; i < lista.Count; i++)
+            for (int i = 0; i < height; i++)
             {
                 DataGridViewRow linha = new DataGridViewRow();
                 linha.CreateCells(dgvLista);
-                linha.Cells[0].Value = lista[i].Id;
-                linha.Cells[1].Value = lista[i].Nome;
-                linha.Cells[2].Value = lista[i].Telefone;
+
+                for (int j = 0; j < width; j++)
+                {
+                    linha.Cells[j].Value = lista[i, j];
+                }
                 dgvLista.Rows.Add(linha);
             }
         }
 
-
         private void bttAdd_Click(object sender, EventArgs e)
         {
-            if (txtName.Text.Length == 0 || txtTel.Text.Length == 0)
+            if (String.IsNullOrWhiteSpace(txtName.Text) || !txtTel.MaskFull)
             {
-                MessageBox.Show("Digite o nome e o telefone!");
+                MessageBox.Show("Insira o nome e telefone");
                 return;
             }
 
-            int id;
-            if (lista.Count == 0)
-                id = 0;
-            else
-                id = lista.Max(c => c.Id);
-
-            Contato novo = new Contato(); 
-            novo.Id = id + 1;
-            novo.Nome = txtName.Text; 
-            novo.Telefone = txtTel.Text; 
+            if ( itens >= 100)
+            {
+                MessageBox.Show("Lista Cheia");
+                return;
+            
+            }
             int i = itens;
-            lista.Add(novo);
+            lista[i, 0] = txtName.Text; 
+            lista[i, 1] = txtTel.Text;
+            itens++;
+            txtTel.Text = string.Empty;
+            txtName.Text = string.Empty;
             Atualizar();
 
         }
 
-        private void dgvLista_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
+            else
+            {
+                int id = Length(lista) == 0 ? 1 : int.Parse(lista[Length(lista) - 1][0]) + 1;
+                lista[Length(lista)] = new string[] { id.ToString(), txtName.Text, txtTel.Text };
 
-        }
+            }
+            Atualizar();
+            txtName.Clear();
+            txtTel.Clear();
+            idEdit = string.Empty;
+
+        }   
 
         private void btRemover_Click(object sender, EventArgs e)
-        {   
-            if ( dgvLista.SelectedCells.Count == 0 )
+        {
+            if (dgvLista.SelectedCells.Count == 0)
             {
                 MessageBox.Show("Selecione alguma linha que deseja remover");
                 return;
-            }     
-            DataGridViewCell cell =  dgvLista.SelectedCells[0];
+            }
+            DataGridViewCell cell = dgvLista.SelectedCells[0];
             int linha = cell.RowIndex;
-            string id = dgvLista.Rows[linha].Cells[0].Value.ToString();
-            int _id = int.Parse(id); 
-            int indice = lista.FindIndex(c => c.Id == _id); // c = cada um dos contatos | depois tem um for each if o id do contato C for igual ao _id ele pega
+
             DialogResult r = MessageBox.Show(
             "Deseja mesmo excluir essas informações?",
             "Confirme:",
@@ -87,10 +105,19 @@ namespace ListaTelefonica
 
             if (r == DialogResult.Yes)
             {
-                lista.RemoveAt(indice);
+                for (int i = linha; i < itens - 1; i++)
+                {
+                    lista[i, 0] = lista[i + 1, 0];
+                    lista[i, 1] = lista[i + 1, 1];
+                }
+                itens--;
                 Atualizar();
             }
-             
+              
+            // problema aqui
+            // Remove a linha da DataGridView
+            //dgvLista.Rows.RemoveAt(linha);
+            // myList.RemoveAt(linha);  // Atualize sua fonte de dados se necessário
 
         }
     }

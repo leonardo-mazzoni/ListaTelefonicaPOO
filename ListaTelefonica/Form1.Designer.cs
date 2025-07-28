@@ -34,6 +34,7 @@
             this.lblTelefone = new System.Windows.Forms.Label();
             this.bttAdd = new System.Windows.Forms.Button();
             this.dgvLista = new System.Windows.Forms.DataGridView();
+            this.id = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Nome = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Telefone = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btRemover = new System.Windows.Forms.Button();
@@ -95,8 +96,8 @@
             this.bttAdd.Location = new System.Drawing.Point(557, 303);
             this.bttAdd.Name = "bttAdd";
             this.bttAdd.Size = new System.Drawing.Size(115, 38);
-            this.bttAdd.TabIndex = 4;
-            this.bttAdd.Text = "Adicionar";
+            this.bttAdd.TabIndex = 2;
+            this.bttAdd.Text = "&Adicionar";
             this.bttAdd.UseVisualStyleBackColor = false;
             this.bttAdd.Click += new System.EventHandler(this.bttAdd_Click);
             // 
@@ -106,14 +107,21 @@
             this.dgvLista.AllowUserToDeleteRows = false;
             this.dgvLista.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLista.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.id,
             this.Nome,
             this.Telefone});
             this.dgvLista.Location = new System.Drawing.Point(23, 119);
             this.dgvLista.Name = "dgvLista";
             this.dgvLista.ReadOnly = true;
             this.dgvLista.Size = new System.Drawing.Size(310, 369);
-            this.dgvLista.TabIndex = 5;
-            this.dgvLista.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvLista_CellContentClick);
+            this.dgvLista.TabIndex = 4;
+            this.dgvLista.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvLista_CellClick);
+            // 
+            // id
+            // 
+            this.id.HeaderText = "ID";
+            this.id.Name = "id";
+            this.id.ReadOnly = true;
             // 
             // Nome
             // 
@@ -135,8 +143,8 @@
             this.btRemover.Location = new System.Drawing.Point(545, 433);
             this.btRemover.Name = "btRemover";
             this.btRemover.Size = new System.Drawing.Size(115, 36);
-            this.btRemover.TabIndex = 6;
-            this.btRemover.Text = "Remover";
+            this.btRemover.TabIndex = 3;
+            this.btRemover.Text = "&Remover";
             this.btRemover.UseVisualStyleBackColor = false;
             this.btRemover.Click += new System.EventHandler(this.btRemover_Click);
             // 
@@ -155,6 +163,7 @@
             this.Controls.Add(this.txtName);
             this.Name = "Form1";
             this.Text = "Lista Telefônica";
+            this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvLista)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -169,9 +178,10 @@
         private System.Windows.Forms.Label lblTelefone;
         private System.Windows.Forms.Button bttAdd;
         private System.Windows.Forms.DataGridView dgvLista;
+        private System.Windows.Forms.Button btRemover;
+        private System.Windows.Forms.DataGridViewTextBoxColumn id;
         private System.Windows.Forms.DataGridViewTextBoxColumn Nome;
         private System.Windows.Forms.DataGridViewTextBoxColumn Telefone;
-        private System.Windows.Forms.Button btRemover;
     }
 }
 
