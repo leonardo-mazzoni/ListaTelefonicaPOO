@@ -47,7 +47,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(103, 107);
+            this.label2.Location = new System.Drawing.Point(45, 98);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(52, 13);
             this.label2.TabIndex = 1;
@@ -55,26 +55,28 @@
             // 
             // txtNome
             // 
-            this.txtNome.Location = new System.Drawing.Point(314, 51);
+            this.txtNome.Location = new System.Drawing.Point(117, 51);
             this.txtNome.Name = "txtNome";
-            this.txtNome.Size = new System.Drawing.Size(100, 20);
+            this.txtNome.Size = new System.Drawing.Size(297, 20);
             this.txtNome.TabIndex = 2;
             // 
             // txtTelefone
             // 
-            this.txtTelefone.Location = new System.Drawing.Point(314, 91);
+            this.txtTelefone.Location = new System.Drawing.Point(117, 91);
+            this.txtTelefone.MaxLength = 11;
             this.txtTelefone.Name = "txtTelefone";
-            this.txtTelefone.Size = new System.Drawing.Size(100, 20);
+            this.txtTelefone.Size = new System.Drawing.Size(297, 20);
             this.txtTelefone.TabIndex = 3;
             // 
             // btSalvar
             // 
-            this.btSalvar.Location = new System.Drawing.Point(314, 141);
+            this.btSalvar.Location = new System.Drawing.Point(187, 142);
             this.btSalvar.Name = "btSalvar";
             this.btSalvar.Size = new System.Drawing.Size(75, 23);
             this.btSalvar.TabIndex = 4;
             this.btSalvar.Text = "Salvar";
             this.btSalvar.UseVisualStyleBackColor = true;
+            this.btSalvar.Click += new System.EventHandler(this.btSalvar_Click);
             // 
             // FrmNovoContato
             // 
@@ -86,7 +88,9 @@
             this.Controls.Add(this.txtNome);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.MinimizeBox = false;
             this.Name = "FrmNovoContato";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "FrmNovoContato";
             this.ResumeLayout(false);
             this.PerformLayout();

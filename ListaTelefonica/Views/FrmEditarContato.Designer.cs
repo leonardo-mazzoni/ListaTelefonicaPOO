@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmEditarContato));
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.txtNome = new System.Windows.Forms.TextBox();
@@ -47,7 +48,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(103, 107);
+            this.label2.Location = new System.Drawing.Point(45, 98);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(52, 13);
             this.label2.TabIndex = 1;
@@ -55,21 +56,21 @@
             // 
             // txtNome
             // 
-            this.txtNome.Location = new System.Drawing.Point(314, 51);
+            this.txtNome.Location = new System.Drawing.Point(103, 51);
             this.txtNome.Name = "txtNome";
-            this.txtNome.Size = new System.Drawing.Size(100, 20);
+            this.txtNome.Size = new System.Drawing.Size(311, 20);
             this.txtNome.TabIndex = 2;
             // 
             // txtTelefone
             // 
-            this.txtTelefone.Location = new System.Drawing.Point(314, 91);
+            this.txtTelefone.Location = new System.Drawing.Point(103, 91);
             this.txtTelefone.Name = "txtTelefone";
-            this.txtTelefone.Size = new System.Drawing.Size(100, 20);
+            this.txtTelefone.Size = new System.Drawing.Size(311, 20);
             this.txtTelefone.TabIndex = 3;
             // 
             // btSalvar
             // 
-            this.btSalvar.Location = new System.Drawing.Point(314, 141);
+            this.btSalvar.Location = new System.Drawing.Point(199, 138);
             this.btSalvar.Name = "btSalvar";
             this.btSalvar.Size = new System.Drawing.Size(75, 23);
             this.btSalvar.TabIndex = 4;
@@ -86,7 +87,10 @@
             this.Controls.Add(this.txtNome);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.MinimizeBox = false;
             this.Name = "FrmEditarContato";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "FrmEditarContato";
             this.ResumeLayout(false);
             this.PerformLayout();

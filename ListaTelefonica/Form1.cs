@@ -27,7 +27,7 @@ namespace ListaTelefonica
             // var bindingSource = new BindingSource();
             //bindingSource.DataSource = lista;
             //dgvLista.DataSource = bindingSource;
-            dgvLista.DataSource = new BindingList<Contato>(Lista); 
+            //dgvLista.DataSource = new BindingList<Contato>(Lista); 
         }
 
         void Atualizar()

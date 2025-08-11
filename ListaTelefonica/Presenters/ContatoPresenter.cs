@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using ListaTelefonica.Models;
+
+namespace ListaTelefonica.Presenters
+{
+    public class ContatoPresenter
+    {
+        private Contexto db; 
+
+        public ContatoPresenter()
+        {
+            db = new Contexto();
+            db.Database.EnsureCreated(); 
+        }
+        public bool AdicionarContato(Contato contato)
+        {
+            db.Contatos.Add(contato);
+            return db.SaveChanges() > 0; 
+        }
+    }
+}

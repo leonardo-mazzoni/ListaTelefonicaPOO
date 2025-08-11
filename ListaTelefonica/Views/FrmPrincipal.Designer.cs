@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmPrincipal));
             this.dgvLista = new System.Windows.Forms.DataGridView();
             this.btEditar = new System.Windows.Forms.Button();
             this.btAdicionar = new System.Windows.Forms.Button();
@@ -57,6 +58,7 @@
             this.btEditar.TabIndex = 1;
             this.btEditar.Text = "&Editar Contato";
             this.btEditar.UseVisualStyleBackColor = true;
+            this.btEditar.Click += new System.EventHandler(this.btEditar_Click);
             // 
             // btAdicionar
             // 
@@ -67,6 +69,7 @@
             this.btAdicionar.TabIndex = 2;
             this.btAdicionar.Text = "&Adicionar Contato";
             this.btAdicionar.UseVisualStyleBackColor = true;
+            this.btAdicionar.Click += new System.EventHandler(this.btAdicionar_Click);
             // 
             // btRemover
             // 
@@ -108,7 +111,9 @@
             this.Controls.Add(this.btAdicionar);
             this.Controls.Add(this.btEditar);
             this.Controls.Add(this.dgvLista);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "FrmPrincipal";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmPrincipal";
             ((System.ComponentModel.ISupportInitialize)(this.dgvLista)).EndInit();
             this.ResumeLayout(false);
