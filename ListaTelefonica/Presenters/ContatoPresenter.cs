@@ -21,5 +21,28 @@ namespace ListaTelefonica.Presenters
             db.Contatos.Add(contato);
             return db.SaveChanges() > 0; 
         }
+        public List<Contato> FiltrarContatos(string busca = "")
+        {
+            busca = busca.ToLower(); 
+            if (busca == "")
+                return db.Contatos.ToList();
+            return 
+                db.Contatos.Where(c => c.Nome.ToLower().Contains(busca) || c.Telefone.ToLower().Contains(busca)).ToList();  
+        }
+        public Contato ObterContato( int id)
+        {
+            return db.Contatos.Find(id); 
+        }
+        public bool EditarContato (Contato contato)
+        {
+            db.Contatos.Update(contato);    
+            return db.SaveChanges() > 0;
+        }
+
+        public bool RemoverContato( Contato contato)
+        {
+            db.Contatos.Remove(contato);
+            return db.SaveChanges() > 0; 
+        }
     }
 }

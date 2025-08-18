@@ -76,6 +76,7 @@
             this.btSalvar.TabIndex = 4;
             this.btSalvar.Text = "Salvar";
             this.btSalvar.UseVisualStyleBackColor = true;
+            this.btSalvar.Click += new System.EventHandler(this.btSalvar_Click_1);
             // 
             // FrmEditarContato
             // 
